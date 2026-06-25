@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --oro-viejo: #C9A227;
+  --oro-viejo-light: #E8C547;
+  --oro-viejo-dark: #A6851A;
+  --carbon: #0D0D0D;
+  --carbon-light: #1A1A1A;
+  --granate: #722F37;
+  --granate-light: #8B3D47;
+  --cuero: #A67C52;
+  --cuero-light: #C4A574;
+  --marfil: #FFFEF2;
+  --marfil-dark: #F5F4E8;
+  --tabaco: #4A3728;
+  --tabaco-light: #5D4A3A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background-color: var(--carbon);
+    color: var(--marfil);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--oro-viejo);
+    color: var(--carbon);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .font-editorial {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .font-mono {
+    font-family: 'DM Mono', monospace;
+  }
+
+  .text-oro-viejo {
+    color: var(--oro-viejo);
+  }
+
+  .bg-oro-viejo {
+    background-color: var(--oro-viejo);
+  }
+
+  .border-oro-viejo {
+    border-color: var(--oro-viejo);
+  }
+
+  .text-granate {
+    color: var(--granate);
+  }
+
+  .bg-granate {
+    background-color: var(--granate);
+  }
+
+  .text-cuero {
+    color: var(--cuero);
+  }
+
+  .bg-tabaco {
+    background-color: var(--tabaco);
+  }
+
+  .text-marfil {
+    color: var(--marfil);
+  }
+
+  .bg-marfil {
+    background-color: var(--marfil);
+  }
+
+  .text-carbon {
+    color: var(--carbon);
+  }
+
+  .bg-carbon {
+    background-color: var(--carbon);
+  }
+
+  .bg-carbon-light {
+    background-color: var(--carbon-light);
+  }
+}
+
+@layer utilities {
+  .stamp-effect {
+    position: relative;
+  }
+
+  .stamp-effect::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(201, 162, 39, 0.05) 50%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .aged-paper {
+    background: linear-gradient(180deg, var(--marfil) 0%, var(--marfil-dark) 100%);
+    position: relative;
+  }
+
+  .aged-paper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  .heritage-border {
+    border: 1px solid;
+    border-image: linear-gradient(135deg, var(--oro-viejo), var(--cuero), var(--oro-viejo)) 1;
+  }
+
+  .serial-stamp {
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
